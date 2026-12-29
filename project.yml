@@ -1,0 +1,64 @@
+name: sprig
+options:
+  bundleIdPrefix: app.sprig
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  SprigCore:
+    path: Packages/SprigCore
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    exactVersion: 3.1.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    ARCHS: arm64
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  sprig:
+    type: application
+    platform: macOS
+    sources: [App]
+    dependencies:
+      - package: SprigCore
+      - package: KeyboardShortcuts
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: sprig
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSUIElement: true
+        NSHumanReadableCopyright: ""
+        NSAppleEventsUsageDescription: sprig controls Finder, System Events and apps such as Spotify, Music and Ghostty when you choose those commands.
+    entitlements:
+      path: App/sprig.entitlements
+      properties:
+        # For the System commands that go through Finder and System Events.
+        com.apple.security.automation.apple-events: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sprig
+        PRODUCT_NAME: sprig
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        # Xcode signs ad-hoc; scripts/build.sh then re-signs with sprig's own certificate
+        # (scripts/sign.sh) when it can, so the Accessibility grant survives rebuilds.
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        # One executable, without Xcode's separate debug dylib, so re-signing covers all the code.
+        ENABLE_DEBUG_DYLIB: NO
+        GENERATE_INFOPLIST_FILE: NO
+        # No App Sandbox: sprig launches the claude binary and posts key events.
+        ENABLE_APP_SANDBOX: NO
+      configs:
+        Release:
+          # Leaves out get-task-allow, which lets other programs attach to sprig and so borrow its
+          # permissions.
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO

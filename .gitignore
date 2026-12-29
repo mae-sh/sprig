@@ -1,0 +1,7 @@
+/build/
+/sprig.xcodeproj/
+.build/
+.swiftpm/
+xcuserdata/
+/App/Info.plist
+/App/sprig.entitlements

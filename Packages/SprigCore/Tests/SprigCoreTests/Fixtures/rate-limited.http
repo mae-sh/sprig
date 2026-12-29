@@ -1,0 +1,13 @@
+# HAND-BUILT, not recorded: no API key was at hand. Built from the Messages API SSE format.
+# 429 rate_limit_error with retry-after in seconds. Hard to record on demand: send requests in a
+# quick loop on a low-tier key.
+HTTP/1.1 429 Too Many Requests
+content-type: application/json
+request-id: req_011HandBuiltRateLimited
+retry-after: 30
+x-should-retry: true
+anthropic-ratelimit-requests-limit: 50
+anthropic-ratelimit-requests-remaining: 0
+anthropic-ratelimit-requests-reset: 2026-12-07T10:00:30Z
+
+{"type":"error","error":{"type":"rate_limit_error","message":"This request would exceed the rate limit for your organization of 50 requests per minute. For details, refer to: https://docs.claude.com/en/api/rate-limits."},"request_id":"req_011HandBuiltRateLimited"}

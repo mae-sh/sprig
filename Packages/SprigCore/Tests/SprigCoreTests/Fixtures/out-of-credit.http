@@ -1,0 +1,10 @@
+# HAND-BUILT, not recorded: no API key was at hand. Built from the Messages API SSE format.
+# A prepaid key out of credit: a 400 invalid_request_error known only by its message (unverified;
+# it's how Claude Code 2.1.337 recognises it). 402 billing_error and the 429 spend caps are tested
+# inline. Record it with a key whose organisation has no credit left.
+HTTP/1.1 400 Bad Request
+content-type: application/json
+request-id: req_011HandBuiltOutOfCredit
+x-should-retry: false
+
+{"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011HandBuiltOutOfCredit"}

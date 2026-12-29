@@ -1,0 +1,8 @@
+# HAND-BUILT, not recorded: no API key was at hand. Built from the Messages API SSE format.
+# 529 overloaded_error. Can't be recorded on demand.
+HTTP/1.1 529 
+content-type: application/json
+request-id: req_011HandBuiltOverloaded
+x-should-retry: true
+
+{"type":"error","error":{"type":"overloaded_error","message":"Overloaded"},"request_id":"req_011HandBuiltOverloaded"}

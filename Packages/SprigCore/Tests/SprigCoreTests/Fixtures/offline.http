@@ -1,0 +1,5 @@
+# HAND-BUILT, not recorded: no API key was at hand. Built from the Messages API SSE format.
+# No response at all: URLSession's notConnectedToInternet (-1009). Record it with HTTPS_PROXY on a
+# closed port (the capture tool then gets kCFErrorDomainCFNetwork 310, the proxy unreachable, also offline):
+# scripts/capture-fixture.sh --api --env HTTPS_PROXY=http://127.0.0.1:9 offline "Reply with: hi"
+Error NSURLErrorDomain -1009

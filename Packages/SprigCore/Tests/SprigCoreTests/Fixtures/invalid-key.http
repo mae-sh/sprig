@@ -1,0 +1,9 @@
+# HAND-BUILT, not recorded: no API key was at hand. Built from the Messages API SSE format.
+# 401 authentication_error; the message is the one usually seen, not documented. Record it with a
+# revoked or made-up key: scripts/capture-fixture.sh --api --key sk-ant-api03-invalid invalid-key "Reply with: hi"
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+request-id: req_011HandBuiltInvalidKey
+x-should-retry: false
+
+{"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011HandBuiltInvalidKey"}

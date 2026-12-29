@@ -1,0 +1,45 @@
+# HAND-BUILT, not recorded: no API key was at hand. Built from the documented SSE shape
+# (the Messages API text-only sample and Haiku payloads observed through the
+# CLI), answering what plain-ask.jsonl answers. Adaptive thinking is on by default, so a thinking
+# block comes first and the text is at index 1. Replace it with a recording:
+# scripts/capture-fixture.sh --api plain-ask "Name three primary colours as a Markdown list."
+HTTP/1.1 200 OK
+content-type: text/event-stream; charset=utf-8
+request-id: req_011HandBuiltPlainAsk00001
+
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-haiku-5-5","id":"msg_011HandBuiltPlainAsk0001","type":"message","role":"assistant","content":[],"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":112,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":1,"service_tier":"standard"}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"EqQBCgIYAhIMHandBuiltPlainAskSignature"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: ping
+data: {"type":"ping"}
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"- Red\n- Y"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ellow\n- Blue"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null},"usage":{"input_tokens":112,"output_tokens":14}}
+
+event: message_stop
+data: {"type":"message_stop"}
+
