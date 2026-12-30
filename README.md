@@ -4,6 +4,8 @@
 
 A lightweight macOS menu-bar launcher, clipboard history, and Writing Tools–style Claude panel.
 
+Website: <https://mae-sh.github.io/sprig/> (source in [`docs/`](docs), published by GitHub Pages)
+
 - **Search (`⌘Space`)** — launch apps, run system commands, switch settings such as Wi-Fi, Dark Mode, or Reduce Motion on and off, calculate and convert units, find files, search the frontmost app's menu bar, and trigger app commands or Apple Shortcuts.
 - **Claude Panel (`⌥Space`)** — ask questions from anywhere, or explain, summarize, and rewrite selected text in place. Uses your Claude subscription via `claude` (Claude Code CLI) or an Anthropic API key stored in your Keychain.
 - **Clipboard History** — searchable, in-memory history of recent text, files, and images (skips concealed and transient items).
