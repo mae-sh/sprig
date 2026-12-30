@@ -82,7 +82,7 @@ struct SearchView: View {
         let isMarked = result.id == search.marked?.id
         return ListRow(
             title: result.title,
-            detail: result.detail(),
+            detail: result.switchedOn == nil ? result.detail() : nil,
             isMarked: isMarked,
             isWarning: isMarked && search.confirmingResultID == result.id,
             open: { search.open(result) }
@@ -91,6 +91,8 @@ struct SearchView: View {
         } trailing: {
             if case .ask = result {
                 KeyCap("⇥")
+            } else if let isOn = result.switchedOn {
+                SwitchState(isOn: isOn)
             } else if let kind = result.kind {
                 Text(kind)
             }
@@ -395,6 +397,27 @@ struct ScopeChip: View {
         }
         .buttonStyle(.plain)
         .help("Go back (Esc)")
+    }
+}
+
+extension SearchResult {
+    /// How a setting is set, or nil when that isn't known or this is something else.
+    fileprivate var switchedOn: Bool? {
+        if case .systemSwitch(let item) = self { item.isOn } else { nil }
+    }
+}
+
+/// Shows how a setting is set. Clicking it clicks its row, which switches the setting.
+private struct SwitchState: View {
+    let isOn: Bool
+
+    var body: some View {
+        Toggle("", isOn: .constant(isOn))
+            .labelsHidden()
+            .toggleStyle(.switch)
+            .controlSize(.small)
+            .allowsHitTesting(false)
+            .accessibilityRepresentation { Text(isOn ? "On" : "Off") }
     }
 }
 

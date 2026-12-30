@@ -170,8 +170,8 @@ final class LookDelegate: NSObject, NSApplicationDelegate {
         switch shot {
         case .search: search.input = "cal"
         case .switches:
-            search.switches = SystemSwitch.Setting.allCases.map { SystemSwitch($0, isOn: $0 == .wifi) }
-            search.input = "wifi"
+            search.switches = SystemSwitch.Setting.allCases.map { SystemSwitch($0, isOn: $0 == .bluetooth ? nil : $0 == .wifi) }
+            search.input = "toggle"
         case .calculator: search.input = "5 km in miles"
         case .confirm:
             search.input = "restart"
