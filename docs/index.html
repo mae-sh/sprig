@@ -12,8 +12,12 @@
 <meta property="og:title" content="sprig, a small launcher for your Mac">
 <meta property="og:description" content="Open apps, find files, flip settings and ask Claude from two hotkeys.">
 <meta property="og:image" content="https://mae-sh.github.io/sprig/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sprig’s Search panel above a row of MacBook keys, with option and command lit">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,15 +33,16 @@
       <p>sprig is a small launcher for your Mac. It lives in the menu bar and opens over whatever you’re doing.</p>
       <p class="start"><a href="#build">Build it from source</a></p>
     </div>
-    <div class="shot stage"><img id="panel" src="img/search.png" width="1428" height="878" alt="sprig’s Search showing apps and files that match “cal”"></div>
+    <div class="shot stage"><img id="panel" fetchpriority="high" src="img/search.png" width="1428" height="878" alt="sprig’s Search showing apps and files that match “cal”"></div>
   </header>
 
   <div class="deck">
+    <p class="wrap hint" hidden>Press option or command to see what opens</p>
     <div class="row">
       <div class="key extra" aria-hidden="true"><b>fn</b></div>
       <div class="key extra" aria-hidden="true"><b>⌃</b>control</div>
-      <button class="key" type="button" data-panel="actions" aria-pressed="false" aria-label="Show what Option Space opens"><b>⌥</b>option</button>
-      <button class="key down" type="button" data-panel="search" aria-pressed="true" aria-label="Show what Command Space opens"><b>⌘</b>command</button>
+      <button class="key" type="button" disabled data-panel="actions" aria-controls="panel" aria-pressed="false" aria-label="Show what Option Space opens"><b>⌥</b>option</button>
+      <button class="key down" type="button" disabled data-panel="search" aria-controls="panel" aria-pressed="true" aria-label="Show what Command Space opens"><b>⌘</b>command</button>
       <div class="key space" aria-hidden="true"></div>
       <div class="key right extra" aria-hidden="true"><b>⌘</b>command</div>
       <div class="key right extra" aria-hidden="true"><b>⌥</b>option</div>
@@ -48,11 +53,11 @@
     <section class="feature">
       <div class="chord" aria-hidden="true"><span class="key">↩</span></div>
       <div><h2>Flip a setting</h2><p>Wi-Fi, Dark Mode and Reduce Motion are switches in Search. You can see how each one is set before you press Enter.</p></div>
-      <div class="shot"><img loading="lazy" src="img/switches.png" width="1428" height="818" alt="Search showing switches for Dark Mode, Wi-Fi, Bluetooth and Mute"></div>
+      <div class="shot"><img loading="lazy" src="img/switches.png" width="1428" height="818" alt="Search showing switches for Dark Mode, Wi-Fi and Mute, and a Toggle Bluetooth command"></div>
     </section>
     <section class="feature">
       <div class="chord" aria-hidden="true"><span class="key">1</span></div>
-      <div><h2>Fix the text you’ve selected</h2><p>Select something in any app, press ⌥&nbsp;Space, then 1 to proofread it. Other numbers shorten, explain or summarise. You see a rewrite before it replaces anything.</p></div>
+      <div><h2>Fix the text you’ve selected</h2><p>Select some text, press ⌥&nbsp;Space, then 1 to proofread it. Other numbers shorten, explain or summarise. You see a rewrite before it replaces anything.</p></div>
       <div class="shot"><img loading="lazy" src="img/rewrite.png" width="1268" height="482" alt="A proofread message with a Replace button"></div>
     </section>
     <section class="feature">
@@ -69,7 +74,7 @@
 
   <div class="wrap more">
     <section><h2>Bring your own Claude</h2><p>sprig uses your Claude plan through Claude Code, or an Anthropic API key kept in your Keychain. Search and clipboard history work without either.</p></section>
-    <section><h2>Add your own commands</h2><p>Drop a JSON file or a script in sprig’s Plugins folder and its commands show up in Search. <a href="https://github.com/mae-sh/sprig#custom-plugins">See the plugin format</a></p></section>
+    <section><h2>Add your own commands</h2><p>Put a JSON file, or an executable script that prints JSON, in sprig’s Plugins folder. Its commands show up in Search. <a href="https://github.com/mae-sh/sprig#custom-plugins">See the plugin format</a></p></section>
   </div>
 
   <section class="build" id="build">
@@ -83,9 +88,11 @@
 <pre id="commands" tabindex="0" aria-label="Commands to build and install sprig">brew install xcodegen
 git clone https://github.com/mae-sh/sprig.git
 cd sprig
-scripts/make-signing-cert.sh
-scripts/install.sh</pre>
+scripts/make-signing-cert.sh &amp;&amp;
+  scripts/install.sh</pre>
         <button class="copy" type="button" hidden>Copy commands</button>
+        <p>When sprig opens, allow Accessibility so it can read selected text and paste for you.</p>
+        <p>Spotlight already uses ⌘&nbsp;Space. Turn that off in System Settings, under Keyboard Shortcuts, or choose another hotkey in sprig.</p>
       </div>
     </div>
   </section>
@@ -95,6 +102,7 @@ scripts/install.sh</pre>
   <span>Free and open source under the <a href="https://github.com/mae-sh/sprig/blob/main/LICENSE">MIT licence</a></span>
   <span>sprig isn’t made by or affiliated with Anthropic</span>
 </footer>
+<p class="status" role="status"></p>
 <script src="keys.js"></script>
 </body>
 </html>
