@@ -31,12 +31,21 @@ final class MacDesktop: Desktop {
         switch command {
         case .lock: try lockScreen()
         case .sleep: try await Self.run("/usr/bin/pmset", ["sleepnow"])
-        case .darkMode: try await tell("System Events", "tell appearance preferences to set dark mode to not dark mode")
         // Finder calls emptying an empty Bin an error.
         case .emptyBin: try await tell("Finder", "if (count of items of trash) > 0 then empty trash")
         case .restart: try await tell("System Events", "restart")
         case .shutDown: try await tell("System Events", "shut down")
         case .logOut: try await tell("System Events", "log out")
+        }
+    }
+
+    func toggle(_ setting: SystemSwitch.Setting) async throws {
+        Logger.search.notice("switching \(setting.rawValue, privacy: .public)")
+        switch setting {
+        case .darkMode: try await tell("System Events", "tell appearance preferences to set dark mode to not dark mode")
+        case .hidesDock: try await tell("System Events", "tell dock preferences to set autohide to not autohide")
+        case .hidesMenuBar: try await tell("System Events", "tell dock preferences to set autohide menu bar to not autohide menu bar")
+        default: try await MacSwitches.toggle(setting)
         }
     }
 

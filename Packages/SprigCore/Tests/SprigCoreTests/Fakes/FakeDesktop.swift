@@ -11,6 +11,7 @@ final class FakeDesktop: Desktop {
     private(set) var opened: [URL] = []
     private(set) var revealed: [URL] = []
     private(set) var ran: [SystemCommand] = []
+    private(set) var toggled: [SystemSwitch.Setting] = []
     private(set) var ranAppCommands: [(command: AppCommand, input: String?)] = []
     private(set) var copies: [String] = []
     /// Menu items returned for a given process ID.
@@ -30,6 +31,11 @@ final class FakeDesktop: Desktop {
     func run(_ command: SystemCommand) async throws {
         if let failure { throw failure }
         ran.append(command)
+    }
+
+    func toggle(_ setting: SystemSwitch.Setting) async throws {
+        if let failure { throw failure }
+        toggled.append(setting)
     }
 
     func run(_ command: AppCommand, input: String?) async throws {

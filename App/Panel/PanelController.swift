@@ -115,6 +115,7 @@ final class PanelController {
         if panel.isVisible { panel.hide() }
         guard !wasSearching else { return }
         model.search.runningApps = InstalledApps.runningApps()
+        model.search.switches = MacSwitches.current()
         apps.refresh()
         integrations.refresh(apps: model.search.apps)
         model.search.openFresh()

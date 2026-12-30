@@ -413,6 +413,7 @@ private struct ResultIcon: View {
         case .file(let found): file(found.url)
         case .settingsPage: file(URL(filePath: "/System/Applications/System Settings.app"))
         case .command(let command): symbol(command.symbol)
+        case .systemSwitch(let item): symbol(item.setting.symbol)
         case .calculation: symbol("equal")
         case .clipboardHistory: symbol("list.clipboard")
         case .ask: symbol("leaf")
@@ -498,12 +499,32 @@ private struct ClipIcon: View {
     }
 }
 
+extension SystemSwitch.Setting {
+    fileprivate var symbol: String {
+        switch self {
+        case .darkMode: "circle.lefthalf.filled"
+        case .wifi: "wifi"
+        case .bluetooth: "dot.radiowaves.left.and.right"
+        case .mute: "speaker.slash"
+        case .nightShift: "sun.horizon"
+        case .trueTone: "sun.max"
+        case .hidesDock: "dock.rectangle"
+        case .hidesMenuBar: "menubar.rectangle"
+        case .reduceMotion: "circle.dotted.and.circle"
+        case .reduceTransparency: "square.on.square"
+        case .increaseContrast: "circle.righthalf.filled"
+        case .differentiateWithoutColour: "square.on.circle"
+        case .greyscale: "camera.filters"
+        case .invertColours: "circle.inset.filled"
+        }
+    }
+}
+
 extension SystemCommand {
     fileprivate var symbol: String {
         switch self {
         case .lock: "lock"
         case .sleep: "moon.zzz"
-        case .darkMode: "circle.lefthalf.filled"
         case .emptyBin: "trash"
         case .restart: "arrow.clockwise"
         case .shutDown: "power"
@@ -519,7 +540,7 @@ extension SystemCommand {
         case .shutDown: "Press ↩ again to shut down this Mac"
         case .logOut: "Press ↩ again to log out"
         // These run on the first Enter.
-        case .lock, .sleep, .darkMode: ""
+        case .lock, .sleep: ""
         }
     }
 }
