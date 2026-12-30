@@ -220,8 +220,9 @@ enum MacSwitches {
         static func set(_ isOn: Bool) { setter?(isOn) }
     }
 
-    /// A switch in System Settings › Accessibility, pressed the way VoiceOver would, with the window
-    /// left in the background.
+    /// A switch in System Settings › Accessibility, pressed the way VoiceOver would. The window stays
+    /// in the background, unless it's on another Space: it can't be reached there, so it comes to
+    /// the front for a moment.
     @MainActor
     private struct SettingsSwitch {
         private static let bundleID = "com.apple.systempreferences"
@@ -248,21 +249,46 @@ enum MacSwitches {
             let configuration = NSWorkspace.OpenConfiguration()
             configuration.activates = false
             let link = URL(string: "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?\(page)")!
-            let app: NSRunningApplication = try await NSWorkspace.shared.open(link, configuration: configuration)
-            let element = AXUIElementCreateApplication(app.processIdentifier)
-            AXUIElementSetMessagingTimeout(element, 1)
+            var app: NSRunningApplication = try await NSWorkspace.shared.open(link, configuration: configuration)
+            var element = AXUIElementCreateApplication(app.processIdentifier)
 
+            let previous = NSWorkspace.shared.frontmostApplication
+            var cameForward = false
             var pressed = false
-            for _ in 0..<50 where !pressed {
+            for attempt in 0..<60 where !pressed {
                 try await Task.sleep(for: .milliseconds(100))
+                AXUIElementSetMessagingTimeout(element, 1)
+                // While it launches, System Settings can lose the last part of the link and stop at
+                // Accessibility's own page, so the link is opened again until the switch shows.
+                if attempt % 10 == 9 {
+                    if attempt > 10, (attribute(kAXWindowsAttribute, of: element) as? [AXUIElement] ?? []).isEmpty {
+                        cameForward = true
+                        configuration.activates = true
+                    }
+                    // A new copy, if the first link reached one that was just quitting.
+                    app = try await NSWorkspace.shared.open(link, configuration: configuration)
+                    element = AXUIElementCreateApplication(app.processIdentifier)
+                    configuration.activates = false
+                }
                 if let found = find(in: element) {
-                    pressed = AXUIElementPerformAction(found, kAXPressAction as CFString) == .success
+                    // "Cannot complete" is what a slow answer looks like: the press may have worked,
+                    // and a second one would undo it. toggle(_:) checks the setting itself.
+                    pressed = [.success, .cannotComplete].contains(AXUIElementPerformAction(found, kAXPressAction as CFString))
                 }
             }
             if !wasRunning {
                 // Closed too soon, it doesn't save the change.
                 if pressed { try await Task.sleep(for: .milliseconds(500)) }
                 app.terminate()
+                // A link opened while it's still quitting would be lost.
+                for _ in 0..<30 where !app.isTerminated {
+                    try await Task.sleep(for: .milliseconds(100))
+                }
+            }
+            if cameForward, let url = previous?.bundleURL, previous?.processIdentifier != app.processIdentifier {
+                let back = NSWorkspace.OpenConfiguration()
+                back.activates = true
+                _ = try? await NSWorkspace.shared.openApplication(at: url, configuration: back)
             }
             if !pressed { throw MacDesktop.Failure(errorDescription: "System Settings didn't show its switch.") }
         }
