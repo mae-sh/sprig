@@ -4,7 +4,7 @@
 
 A lightweight macOS menu-bar launcher, clipboard history, and Writing Tools–style Claude panel.
 
-- **Search (`⌘Space`)** — launch apps, run system commands, calculate and convert units, find files, search the frontmost app's menu bar, and trigger app commands or Apple Shortcuts.
+- **Search (`⌘Space`)** — launch apps, run system commands, switch settings such as Wi-Fi, Dark Mode, or Reduce Motion on and off, calculate and convert units, find files, search the frontmost app's menu bar, and trigger app commands or Apple Shortcuts.
 - **Claude Panel (`⌥Space`)** — ask questions from anywhere, or explain, summarize, and rewrite selected text in place. Uses your Claude subscription via `claude` (Claude Code CLI) or an Anthropic API key stored in your Keychain.
 - **Clipboard History** — searchable, in-memory history of recent text, files, and images (skips concealed and transient items).
 - **Custom Plugins** — add your own Search commands and "Open in …" targets with JSON files or scripts.
@@ -81,9 +81,10 @@ Supported action types: `openURL`, `openURLTemplate`, `reopenApp`, `menuBarExtra
 
 macOS ties permissions to the app's signature, so ad-hoc builds must be re-approved after each rebuild unless signed with `scripts/make-signing-cert.sh`.
 
-- **Accessibility** — reads selected text and pastes results and clipboard items back.
+- **Accessibility** — reads selected text, pastes results and clipboard items back, and presses switches such as Reduce Motion in System Settings for you.
 - **Desktop, Documents, Downloads, and iCloud Drive** — lets Search find files in those folders via Spotlight's index.
 - **Paste from Other Apps** — lets sprig maintain its in-memory clipboard history.
+- **Bluetooth** — turns Bluetooth on and off when you choose that in Search; macOS asks the first time.
 - **Automation** — controls Finder, System Events, and supported apps (such as Spotify, Music, or Ghostty) when you run those commands.
 
 ## License

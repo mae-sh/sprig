@@ -5,13 +5,13 @@
 # window is filmed with screencapture, which needs Screen Recording for the app running this script.
 #
 # Usage: scripts/look-shots.sh OUTDIR [SHOT...]
-# Shots: ask answer actions explain rewrite problem settings setup suggestions search calculator
+# Shots: ask answer actions explain rewrite problem settings setup suggestions search switches calculator
 # confirm clips (default: all). OUTDIR gets SHOT.png for each. SPRIG_SHOTS_APP=PATH uses a Debug app already built.
 set -eu
 cd "$(dirname "$0")/.."
 out=$1
 shift
-shots=${*:-ask answer actions explain rewrite problem settings setup suggestions search calculator confirm clips}
+shots=${*:-ask answer actions explain rewrite problem settings setup suggestions search switches calculator confirm clips}
 mkdir -p "$out"
 
 app=${SPRIG_SHOTS_APP:-}

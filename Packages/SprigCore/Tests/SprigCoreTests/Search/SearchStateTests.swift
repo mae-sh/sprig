@@ -16,6 +16,7 @@ import SprigCore
         usage = UsageLog(defaults: store.defaults)
         search = SearchState(desktop: desktop, finder: finder, settings: settings, usage: usage, fileDelay: .zero)
         search.apps = ["Calculator", "Calendar", "Clock", "FaceTime", "Safari", "System Settings", "Visual Studio Code"].map(Self.app)
+        search.switches = SystemSwitch.Setting.allCases.map { SystemSwitch($0, isOn: true) }
     }
 
     private static func app(_ name: String) -> InstalledApp {
@@ -79,6 +80,53 @@ import SprigCore
     func findsSystemResultsByOtherWords(typed: String, expected: String) {
         search.input = typed
         #expect(search.marked?.title == expected)
+    }
+
+    @Test(arguments: [
+        ("wifi off", SystemSwitch.Setting.wifi), ("toggle wifi", .wifi), ("turn on bluetooth", .bluetooth), ("unmute", .mute),
+        ("hide dock", .hidesDock), ("true tone", .trueTone), ("reduce motion", .reduceMotion), ("grayscale", .greyscale),
+    ])
+    func findsSettingsToSwitch(typed: String, expected: SystemSwitch.Setting) {
+        search.input = typed
+        #expect(search.marked == .systemSwitch(SystemSwitch(expected, isOn: true)))
+    }
+
+    @Test(arguments: [("wifi", "Wi-Fi", SystemSwitch.Setting.wifi), ("wif", "Wi-Fi", .wifi), ("bluetooth", "Bluetooth", .bluetooth), ("dock", "Desktop & Dock", .hidesDock)])
+    func aSettingsPageStaysAboveItsSwitchHoweverOftenThatIsUsed(typed: String, page: String, setting: SystemSwitch.Setting) {
+        for _ in 1...20 { search.open(.systemSwitch(SystemSwitch(setting, isOn: true))) }
+        search.input = typed
+        #expect(search.marked?.title == page)
+        #expect(titles("System").contains(setting.title))
+    }
+
+    @Test func aSwitchSaysHowItIsSetAndEnterTogglesIt() async throws {
+        var hidden = false
+        search.hidePanel = { hidden = true }
+        search.switches = [SystemSwitch(.mute, isOn: false)]
+        search.input = "mute"
+        #expect(search.marked?.detail() == "Off")
+        #expect(search.marked?.verb == "Turn On")
+        search.switches = [SystemSwitch(.mute, isOn: nil)]
+        #expect(search.marked?.detail() == nil)
+        #expect(search.marked?.verb == "Toggle")
+
+        search.enter()
+
+        #expect(hidden)
+        try await until { !desktop.toggled.isEmpty }
+        #expect(desktop.toggled == [.mute])
+    }
+
+    @Test(arguments: ["cal", "on", "off", "sparen"])
+    func aLooseMatchNeverOffersASwitch(typed: String) {
+        search.input = typed
+        #expect(!titles("System").contains { $0.hasPrefix("Toggle") })
+    }
+
+    @Test func aSettingThisMacCannotSwitchIsNotOffered() {
+        search.switches = []
+        search.input = "toggle wifi"
+        #expect(titles("System") == [])
     }
 
     @Test func aSumShowsItsAnswerAndEnterCopiesIt() {

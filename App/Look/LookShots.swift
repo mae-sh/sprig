@@ -9,7 +9,7 @@ import SprigCore
 /// LookKeyPress. Once the screen has settled, sprig prints `look-ready <window number>`.
 enum LookShot: String, CaseIterable {
     case ask, answer, actions, explain, rewrite, problem, settings, setup
-    case suggestions, search, calculator, confirm, clips, copying, commands, appActions
+    case suggestions, search, switches, calculator, confirm, clips, copying, commands, appActions
 
     static var requested: LookShot? {
         ProcessInfo.processInfo.environment["SPRIG_LOOK"].flatMap(LookShot.init(rawValue:))
@@ -63,7 +63,7 @@ final class LookDelegate: NSObject, NSApplicationDelegate {
             setup.show()
             Task { await claudeCode.check() }
             settle = .milliseconds(2500)
-        case .ask, .answer, .actions, .explain, .rewrite, .problem, .suggestions, .search, .calculator, .confirm, .clips, .copying, .commands, .appActions:
+        case .ask, .answer, .actions, .explain, .rewrite, .problem, .suggestions, .search, .switches, .calculator, .confirm, .clips, .copying, .commands, .appActions:
             // The Mac's own apps, never its files or what was used.
             let defaults = UserDefaults(suiteName: "app.sprig.look") ?? .standard
             let panel = PanelController(
@@ -78,7 +78,7 @@ final class LookDelegate: NSObject, NSApplicationDelegate {
             )
             owners.append(panel)
             let face: PanelModel.Face = switch shot {
-            case .suggestions, .search, .calculator, .confirm, .commands, .appActions: .search
+            case .suggestions, .search, .switches, .calculator, .confirm, .commands, .appActions: .search
             case .clips, .copying: .clips
             default: .ask
             }
@@ -134,7 +134,7 @@ final class LookDelegate: NSObject, NSApplicationDelegate {
             LookBackend(reply: "Hey, just checking if you're still OK to meet tomorrow at 3? I can bring the slides.")
         case .problem:
             LookBackend(reply: "", problem: .planLimit(resetsAt: Date().addingTimeInterval(2 * 60 * 60)))
-        case .ask, .actions, .settings, .setup, .suggestions, .search, .calculator, .confirm, .clips, .copying, .commands, .appActions:
+        case .ask, .actions, .settings, .setup, .suggestions, .search, .switches, .calculator, .confirm, .clips, .copying, .commands, .appActions:
             LookBackend(reply: "")
         }
     }
@@ -157,7 +157,7 @@ final class LookDelegate: NSObject, NSApplicationDelegate {
         case .problem:
             state.openFresh()
             _ = state.submit("What's the tallest mountain in Australia?")
-        case .settings, .setup, .suggestions, .search, .calculator, .confirm, .clips, .copying, .commands, .appActions:
+        case .settings, .setup, .suggestions, .search, .switches, .calculator, .confirm, .clips, .copying, .commands, .appActions:
             break
         }
     }
@@ -169,6 +169,9 @@ final class LookDelegate: NSObject, NSApplicationDelegate {
         }
         switch shot {
         case .search: search.input = "cal"
+        case .switches:
+            search.switches = SystemSwitch.Setting.allCases.map { SystemSwitch($0, isOn: $0 == .bluetooth ? nil : $0 == .wifi) }
+            search.input = "toggle"
         case .calculator: search.input = "5 km in miles"
         case .confirm:
             search.input = "restart"
@@ -293,6 +296,7 @@ private struct LookDesktop: Desktop {
     func open(_ url: URL) async throws { print("look-open \(url.absoluteString)") }
     func reveal(_ url: URL) { print("look-reveal \(url.absoluteString)") }
     func run(_ command: SystemCommand) async throws { print("look-run \(command.rawValue)") }
+    func toggle(_ setting: SystemSwitch.Setting) async throws { print("look-toggle \(setting.rawValue)") }
     func run(_ command: AppCommand, input: String?) async throws { print("look-appcmd \(command.id) \(input ?? "")") }
     func copy(_ text: String) { print("look-copy \(text)") }
 }

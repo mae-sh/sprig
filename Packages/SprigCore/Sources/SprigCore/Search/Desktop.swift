@@ -8,6 +8,8 @@ public protocol Desktop {
     /// Shows a file or an app in Finder.
     func reveal(_ url: URL)
     func run(_ command: SystemCommand) async throws
+    /// Turns a setting on when it's off, and off when it's on.
+    func toggle(_ setting: SystemSwitch.Setting) async throws
     /// Runs an app command, with optional text typed into its prompt.
     func run(_ command: AppCommand, input: String?) async throws
     /// Reads a running app's enabled menu bar items for live menu search.

@@ -1,12 +1,11 @@
 /// A Result that does something to the Mac itself. Claude has no part in it.
 public enum SystemCommand: String, CaseIterable, Sendable {
-    case lock, sleep, darkMode, emptyBin, restart, shutDown, logOut
+    case lock, sleep, emptyBin, restart, shutDown, logOut
 
     public var name: String {
         switch self {
         case .lock: "Lock Screen"
         case .sleep: "Sleep"
-        case .darkMode: "Toggle Dark Mode"
         case .emptyBin: "Empty Bin"
         case .restart: "Restart"
         case .shutDown: "Shut Down"
@@ -18,7 +17,6 @@ public enum SystemCommand: String, CaseIterable, Sendable {
     var keywords: [String] {
         switch self {
         case .lock, .sleep: []
-        case .darkMode: ["Dark Mode", "Light Mode", "Appearance"]
         case .emptyBin: ["Empty Trash", "Trash", "Bin"]
         case .restart: ["Reboot"]
         case .shutDown: ["Shutdown", "Power Off", "Turn Off"]
@@ -29,7 +27,7 @@ public enum SystemCommand: String, CaseIterable, Sendable {
     /// Whether Enter has to be pressed twice, because it closes everything or can't be undone.
     public var needsConfirmation: Bool {
         switch self {
-        case .lock, .sleep, .darkMode: false
+        case .lock, .sleep: false
         case .emptyBin, .restart, .shutDown, .logOut: true
         }
     }

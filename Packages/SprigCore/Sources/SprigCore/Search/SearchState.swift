@@ -51,6 +51,11 @@ public final class SearchState {
         didSet { if runningApps != oldValue { refresh() } }
     }
 
+    /// The settings this Mac can switch and how they're set, refreshed when Search opens.
+    public var switches: [SystemSwitch] = [] {
+        didSet { if switches != oldValue { refresh() } }
+    }
+
     private struct ScopeFrame {
         var scope: SearchScope
         var savedInput: String
@@ -274,6 +279,13 @@ public final class SearchState {
         var systemMatches = SystemCommand.allCases.compactMap { match(typed, .command($0), otherNames: $0.keywords) }
         systemMatches += [match(typed, .clipboardHistory, otherNames: ["Paste", "Copied"])].compactMap(\.self)
         systemMatches += SettingsPage.all.compactMap { match(typed, .settingsPage($0), otherNames: $0.keywords) }
+        // Enter switches these at once, so they're harder to hit by accident: not from the middle
+        // of a word, as "cal" is in Greyscale, and a point less, which usage can't make up, so a
+        // settings page that matches as well comes first.
+        systemMatches += switches.compactMap { item in
+            match(typed, .systemSwitch(item), otherNames: item.setting.keywords(for: typed))
+                .flatMap { $0.score < Double(NameMatch.inside + 1) ? nil : Match(result: $0.result, score: $0.score - 1) }
+        }
 
         let dynamicCommands = dynamicTopLevelCommands()
         let topCommands = appCommands.filter(\.searchableAtTopLevel) + dynamicCommands
@@ -685,6 +697,8 @@ public final class SearchState {
         case .webAddress(let url): open(url, named: url.host() ?? "the page")
         case .webSearch(let text, let engine): open(engine.url(for: text), named: engine.name)
         case .command(let command): leave(orSay: "\(command.name) didn't work.") { try await $0.run(command) }
+        case .systemSwitch(let item):
+            leave(orSay: "\(item.setting.title) didn't work.") { try await $0.toggle(item.setting) }
         case .calculation(let calculation):
             hidePanel()
             desktop.copy(calculation.number)

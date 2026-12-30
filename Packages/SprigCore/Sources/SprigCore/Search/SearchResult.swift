@@ -79,6 +79,7 @@ public enum SearchResult: Equatable, Sendable, Identifiable {
     case file(FoundFile)
     case calculation(Calculation)
     case command(SystemCommand)
+    case systemSwitch(SystemSwitch)
     case settingsPage(SettingsPage)
     /// The Clipboard history, shown in the Panel.
     case clipboardHistory
@@ -96,6 +97,7 @@ public enum SearchResult: Equatable, Sendable, Identifiable {
         case .file(let file): "file:" + file.url.path(percentEncoded: false)
         case .calculation: "calculation"
         case .command(let command): "command:" + command.rawValue
+        case .systemSwitch(let item): "switch:" + item.setting.rawValue
         case .settingsPage(let page): "settings:" + page.id
         case .clipboardHistory: "clipboard"
         case .ask: "ask"
@@ -111,6 +113,7 @@ public enum SearchResult: Equatable, Sendable, Identifiable {
         case .file(let file): file.name
         case .calculation(let calculation): calculation.answer
         case .command(let command): command.name
+        case .systemSwitch(let item): item.setting.title
         case .settingsPage(let page): page.name
         case .clipboardHistory: "Clipboard History"
         case .ask: "Ask Claude"
@@ -119,12 +122,14 @@ public enum SearchResult: Equatable, Sendable, Identifiable {
         }
     }
 
-    /// More about it, beside its title: where a file is, or the sum an answer is to.
+    /// More about it, beside its title: where a file is, the sum an answer is
+    /// to, or whether a setting is on.
     public func detail(home: URL = .homeDirectory) -> String? {
         switch self {
         case .appCommand(let command): command.detail
         case .file(let file): file.place(home: home)
         case .calculation(let calculation): calculation.question
+        case .systemSwitch(let item): item.isOn.map { $0 ? "On" : "Off" }
         default: nil
         }
     }
@@ -135,7 +140,7 @@ public enum SearchResult: Equatable, Sendable, Identifiable {
         case .app: "App"
         case .appCommand(let command): command.kind
         case .file(let file): file.kind
-        case .command: "System"
+        case .command, .systemSwitch: "System"
         case .settingsPage: "System Settings"
         case .clipboardHistory: "sprig"
         case .calculation, .ask, .webAddress, .webSearch: nil
@@ -149,6 +154,7 @@ public enum SearchResult: Equatable, Sendable, Identifiable {
         case .appCommand(let command): command.verb
         case .calculation: "Copy"
         case .command: "Run"
+        case .systemSwitch(let item): item.isOn.map { $0 ? "Turn Off" : "Turn On" } ?? "Toggle"
         case .ask: "Ask"
         case .webSearch: "Search"
         }
