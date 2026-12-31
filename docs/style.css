@@ -35,6 +35,8 @@ h1 { font-size: clamp(2rem, 3.9vw, 3.5rem); line-height: 1.08; letter-spacing: -
 h2 { font-size: 2rem; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-bottom: .5rem; text-wrap: balance; }
 .intro p { max-width: 36ch; text-wrap: pretty; margin-top: 1.4rem; font-size: 1.2rem; }
 .intro .start { font-size: 1.35rem; font-weight: 700; color: var(--leaf); }
+.intro .needs { margin-top: .5rem; font-size: 1rem; }
+.needs a { display: inline-block; }
 .start a { text-decoration-thickness: 2px; }
 .start a:hover { text-decoration-thickness: 4px; }
 
@@ -72,10 +74,11 @@ button.key[aria-pressed="true"] { color: var(--lit); text-shadow: 0 0 14px #7fe0
 .more p { max-width: 48ch; }
 
 .build { background: var(--leaf); color: #fff; }
-.build .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; padding-block: 80px; }
+.build .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-block: 80px; }
 .build .wrap > div { min-width: 0; }
-.build p + p, .copy + p { margin-top: 1rem; }
-pre { overflow-x: auto; font: 400 clamp(.68rem, 3vw, 1rem)/1.9 ui-monospace, Menlo, monospace; }
+.build ol { margin: 0; padding-left: 1.3em; }
+.build li + li { margin-top: .7rem; }
+pre { margin-top: 1rem; overflow-x: auto; font: 400 clamp(.68rem, 3vw, 1rem)/1.9 ui-monospace, Menlo, monospace; }
 .copy { display: block; margin: .6rem 0 0; border: 0; padding: 6px 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
 .build :focus-visible { outline-color: #fff; }
 .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -11,10 +11,16 @@ Website: <https://mae-sh.github.io/sprig/> (source in [`docs/`](docs), published
 - **Clipboard History** — searchable, in-memory history of recent text, files, and images (skips concealed and transient items).
 - **Custom Plugins** — add your own Search commands and "Open in …" targets with JSON files or scripts.
 
+## Download
+
+[Download sprig.dmg](https://github.com/mae-sh/sprig/releases/latest/download/sprig.dmg) for macOS 26 on Apple Silicon, and drag sprig to Applications.
+
+sprig is signed with its own certificate and isn't notarised by Apple, so macOS blocks it the first time you open it. To allow it, open System Settings › Privacy & Security and choose **Open Anyway**.
+
 ## Requirements
 
 - macOS 26 (Apple Silicon)
-- Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+- Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`), only to build it yourself
 - [Claude Code](https://code.claude.com/docs/en/setup) logged in on your Claude plan, or an Anthropic API key
 
 ## Building
@@ -23,6 +29,7 @@ Website: <https://mae-sh.github.io/sprig/> (source in [`docs/`](docs), published
 - `scripts/run.sh` builds and launches the Debug app. Turn off Spotlight's own `⌘Space` shortcut in System Settings to use `⌘Space` for Search.
 - `scripts/make-signing-cert.sh` creates a local self-signed code-signing certificate once so macOS keeps your Accessibility permission across rebuilds.
 - `scripts/install.sh` builds Release, signs it with your certificate, and installs it to `/Applications/sprig.app`.
+- `scripts/package.sh` builds the signed `build/sprig.dmg` that goes on a GitHub release.
 - `scripts/test.sh` runs the `SprigCore` test suite.
 - `scripts/look-shots.sh OUTDIR [SHOT…]` captures screenshots of sprig's screens with canned content. Set `SPRIG_LOOK_KEYS="down enter"` to send keystrokes first.
 - `scripts/capture-fixture.sh NAME MESSAGE…` records `claude` CLI output (or `--api` for the Messages API) as a `SprigCore` test fixture.

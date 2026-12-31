@@ -31,7 +31,8 @@
     <div>
       <h1>⌘ Space finds it.<br>⌥ Space asks Claude.</h1>
       <p>sprig is a small launcher for your Mac. It lives in the menu bar and opens over whatever you’re doing.</p>
-      <p class="start"><a href="#build">Build it from source</a></p>
+      <p class="start"><a href="https://github.com/mae-sh/sprig/releases/latest/download/sprig.dmg">Download for Mac</a></p>
+      <p class="needs">Free, for macOS 26 on Apple Silicon. <a href="#download">How to open it the first time</a></p>
     </div>
     <div class="shot stage"><img id="panel" fetchpriority="high" src="img/search.png" width="1428" height="878" alt="sprig’s Search showing apps and files that match “cal”"></div>
   </header>
@@ -77,22 +78,26 @@
     <section><h2>Add your own commands</h2><p>Put a JSON file, or an executable script that prints JSON, in sprig’s Plugins folder. Its commands show up in Search. <a href="https://github.com/mae-sh/sprig#custom-plugins">See the plugin format</a></p></section>
   </div>
 
-  <section class="build" id="build">
+  <section class="build" id="download">
     <div class="wrap">
       <div>
-        <h2>Build it from source</h2>
-        <p>There’s no download yet. You’ll need macOS 26 on Apple Silicon, Xcode and Homebrew.</p>
-        <p>The certificate script asks you to choose a password. It lets macOS remember sprig’s permissions when you rebuild.</p>
+        <h2>Open it the first time</h2>
+        <ol>
+          <li><a href="https://github.com/mae-sh/sprig/releases/latest/download/sprig.dmg">Download sprig</a>, drag it to Applications and open it. macOS blocks it, because Apple hasn’t checked this app.</li>
+          <li>If you’re happy to trust it, go to Privacy &amp; Security in System Settings and choose Open Anyway.</li>
+          <li>Allow Accessibility, so sprig can read selected text and paste for you.</li>
+          <li>Spotlight already uses ⌘&nbsp;Space. Turn that off in System Settings, under Keyboard Shortcuts, or choose another hotkey in sprig.</li>
+        </ol>
       </div>
-      <div>
+      <div id="build">
+        <h2>Or build it from source</h2>
+        <p>You’ll need Xcode and Homebrew. The certificate script asks you to choose a password. It lets macOS remember sprig’s permissions when you rebuild.</p>
 <pre id="commands" tabindex="0" aria-label="Commands to build and install sprig">brew install xcodegen
 git clone https://github.com/mae-sh/sprig.git
 cd sprig
 scripts/make-signing-cert.sh &amp;&amp;
   scripts/install.sh</pre>
         <button class="copy" type="button" hidden>Copy commands</button>
-        <p>When sprig opens, allow Accessibility so it can read selected text and paste for you.</p>
-        <p>Spotlight already uses ⌘&nbsp;Space. Turn that off in System Settings, under Keyboard Shortcuts, or choose another hotkey in sprig.</p>
       </div>
     </div>
   </section>
